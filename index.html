@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bouncing Egg Animator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cyan: {
+                350: '#4DD0E1',
+              }
+            },
+            keyframes: {
+              bounceCustom: {
+                '0%, 100%': { 
+                  transform: 'translateY(25px) scale(1.15, 0.85)', // Squashed on ground
+                  animationTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)' 
+                },
+                '10%': {
+                   transform: 'translateY(-20px) scale(0.9, 1.1)', // Shooting up, stretched
+                   animationTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)'
+                },
+                '50%': { 
+                  transform: 'translateY(-140px) scale(1, 1)', // Top of arc, normal shape
+                  animationTimingFunction: 'cubic-bezier(0.8, 0, 1, 1)' 
+                },
+                '90%': {
+                  transform: 'translateY(-20px) scale(0.95, 1.05)', // Falling, slightly stretched
+                }
+              },
+              baseFlex: {
+                '0%, 100%': { transform: 'scaleY(0.8) translateY(5px)' }, // Squashed by egg weight
+                '20%, 80%': { transform: 'scaleY(1) translateY(0)' } // Normal
+              },
+              shadowPulse: {
+                '0%, 100%': { transform: 'scale(1.2)', opacity: '0.8' },
+                '50%': { transform: 'scale(0.8)', opacity: '0.4' }
+              }
+            },
+            animation: {
+              bounceCustom: 'bounceCustom 0.8s infinite',
+              baseFlex: 'baseFlex 0.8s infinite',
+              shadowPulse: 'shadowPulse 0.8s infinite'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        background-color: #22d3ee;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.32.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
